@@ -369,3 +369,7 @@ dependencies {
 //    // DataStore Preferences
 //    implementation(libs.androidx.datastore.preferences)
 //}
+
+tasks.named("preBuild") {
+    dependsOn(rootProject.tasks.named("startApi"))
+}

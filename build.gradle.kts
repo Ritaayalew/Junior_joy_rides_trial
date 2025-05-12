@@ -18,3 +18,13 @@ plugins {
     alias(libs.plugins.ksp) apply false // Changed: Updated version to match Kotlin 2.0.0 via libs.versions.toml
     alias(libs.plugins.kotlin.kapt) apply false // Added: Defined in libs.versions.toml
 }
+
+tasks.register<Exec>("startApi") {
+    workingDir = rootProject.projectDir
+    val os = org.gradle.internal.os.OperatingSystem.current()
+    if (os.isWindows) {
+        commandLine("powershell", "-Command", "Start-Process node -ArgumentList 'service' -WindowStyle Hidden")
+    } else {
+        commandLine("sh", "-c", "nohup node service >/dev/null 2>&1 &")
+    }
+}
